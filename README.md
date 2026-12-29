@@ -43,6 +43,15 @@ Stack: Node.js 24, Express 5, Prisma 7 with SQLite, Zod 4.
 
 The demo user has 44 media items.
 
+## API documentation
+
+With the server running, open <http://localhost:3000/api-docs>. The Swagger UI page describes every endpoint and sends real requests. You can open it without logging in.
+
+1. Open `POST /auth/login`, select **Try it out**, then **Execute**. The form is prefilled with the demo user.
+2. Try the other endpoints in the same way. The browser sends the session cookie for you.
+
+Requests from the page can change or delete real data. Deletion is permanent.
+
 ## Try it with curl
 
 The API uses a session cookie. Log in and save the cookie to `cookies.txt`:

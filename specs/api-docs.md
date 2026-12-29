@@ -43,6 +43,11 @@ Product rules are in [PRD.md](../PRD.md). The description states them for API us
 - For local use, the login form is prefilled with the demo user from `README.md`. After `npm run db:reset`, login succeeds without edits and the list shows the demo items.
 - The registration form is prefilled with an email other than the demo user's.
 
+### Availability
+
+- A missing or broken description does not stop the API: the server starts and all other endpoints work.
+- In that case, the error is written to the log and `/api-docs` returns `500`.
+
 ### Upkeep
 
 - `README.md` links to the page and has short instructions for using it.

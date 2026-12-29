@@ -37,7 +37,7 @@ A map of the codebase. Line numbers go stale when code changes: if a line does n
 
 ## API Endpoints
 
-The routers are mounted in [src/app.ts](../src/app.ts#L29). Authorization means a valid `session` cookie.
+The routers are mounted in [src/app.ts](../src/app.ts#L30). Authorization means a valid `session` cookie. The Swagger UI page at `/api-docs` needs no authorization. It is served by [src/api-docs/api-docs.router.ts](../src/api-docs/api-docs.router.ts) from [openapi.yaml](openapi.yaml).
 
 | Method | URL              | Purpose                                                     | Authorization | File                                                      | Line                                   |
 | ------ | ---------------- | ----------------------------------------------------------- | ------------- | --------------------------------------------------------- | -------------------------------------- |
