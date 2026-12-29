@@ -4,6 +4,7 @@
 
 - `PRD.md`: product behavior, business rules and open questions. Read it before you add or change an endpoint, a validation rule, or how statuses, ratings, completion dates or item ownership work.
 - `docs/code-reference.md`: file and line for each business rule, endpoint, helper and schema. Read it when you need to find where one of them lives. Update it when you add, move or remove one.
+- `docs/architecture.md`: sequence diagram of `GET /media` with an explanation of each step. Read it when you need to understand or change how a list request passes through the layers.
 
 ## Reuse first
 
