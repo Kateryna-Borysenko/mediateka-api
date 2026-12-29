@@ -52,3 +52,10 @@ npm run format:check
 - **TypeScript runs directly in Node, without a build:** use `.ts` extensions in relative imports, `import type` for types, and only erasable syntax (union types or `as const` objects in place of `enum`).
 - **Prisma client:** import it from `generated/prisma/client.ts`, not `@prisma/client`. The folder is generated and gitignored, so change `prisma/schema.prisma` and regenerate.
 - **Data loss:** `npm run db:reset` deletes everything in `dev.db`. The Vitest global setup deletes and recreates `test.db`.
+
+## Git Workflow
+
+- Always work directly on the `main` branch.
+- Commit and push changes to `main` when explicitly requested.
+- Do not create new branches or pull requests unless explicitly requested.
+- Never force-push or rewrite Git history.
