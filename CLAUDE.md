@@ -6,6 +6,10 @@
 - `docs/code-reference.md`: file and line for each business rule, endpoint, helper and schema. Read it when you need to find where one of them lives. Update it when you add, move or remove one.
 - `docs/architecture.md`: sequence diagram of `GET /media` with an explanation of each step. Read it when you need to understand or change how a list request passes through the layers.
 - `ROADMAP.md`: planned tasks in priority order. Read it when you choose the next task or start one from the list.
+- `specs/`: one spec per feature: done-when behavior, edge cases, scope and open questions. Read the feature's spec before you plan, implement, test or review that feature.
+- English documentation is authoritative.
+  Files ending in `.uk.md` are personal Ukrainian translations.
+  Do not read them unless explicitly requested.
 
 ## Reuse first
 
