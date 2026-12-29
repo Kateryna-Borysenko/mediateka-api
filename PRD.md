@@ -10,7 +10,7 @@ It is a learning project. It runs locally now; deployment to a cloud environment
 
 - **Account:** register, log in, log out, and view the current user.
 - **Media list:** add, view, edit and delete items.
-- **Browsing:** list items page by page, optionally filtered by status.
+- **Browsing:** list items page by page, optionally filtered by status or sorted by rating.
 
 ## Business rules
 
@@ -44,7 +44,9 @@ It is a learning project. It runs locally now; deployment to a cloud environment
 
 ### List
 
-- Newest items come first.
+- Newest items come first by default.
+- Users can sort the list by rating, from the highest (the default) or from the lowest. Items without a rating always come last, and items with the same rating are ordered newest first.
+- A sort direction without sorting is an error.
 - A page has 20 items by default and 100 at most.
 
 ## Scope

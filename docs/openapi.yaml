@@ -171,7 +171,9 @@ paths:
       operationId: listMedia
       summary: List items
       description: |
-        Returns the user's own items page by page, newest first.
+        Returns the user's own items page by page, newest first by default.
+
+        With `sort=rating`, items without a rating come after all rated items in both directions. Items with the same rating are ordered newest first. The whole list is sorted before it is split into pages.
 
         Unknown query parameters are ignored. For example, `?type=book` returns items of all types.
       security:
@@ -182,6 +184,18 @@ paths:
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: sort
+          in: query
+          description: Sort the list by this field.
+          schema:
+            type: string
+            enum: [rating]
+        - name: order
+          in: query
+          description: Sort direction. `desc` starts from the highest rating, `asc` from the lowest. Without it, `sort=rating` sorts as `desc`. Allowed only together with `sort`.
+          schema:
+            type: string
+            enum: [asc, desc]
         - name: page
           in: query
           description: Page number. A page after the last one has no items.
@@ -210,11 +224,35 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ValidationError"
-              example:
-                message: "perPage: Too big: expected number to be <=100"
-                errors:
-                  perPage:
-                    - "Too big: expected number to be <=100"
+              examples:
+                pageTooBig:
+                  summary: Too many items on a page
+                  value:
+                    message: "perPage: Too big: expected number to be <=100"
+                    errors:
+                      perPage:
+                        - "Too big: expected number to be <=100"
+                unknownSort:
+                  summary: Unknown sort field
+                  value:
+                    message: 'sort: Invalid input: expected "rating"'
+                    errors:
+                      sort:
+                        - 'Invalid input: expected "rating"'
+                unknownOrder:
+                  summary: Unknown sort direction
+                  value:
+                    message: 'order: Invalid option: expected one of "asc"|"desc"'
+                    errors:
+                      order:
+                        - 'Invalid option: expected one of "asc"|"desc"'
+                orderWithoutSort:
+                  summary: Direction without sorting
+                  value:
+                    message: "order: Allowed only together with sort=rating"
+                    errors:
+                      order:
+                        - Allowed only together with sort=rating
         "401":
           $ref: "#/components/responses/Unauthorized"
     post:
