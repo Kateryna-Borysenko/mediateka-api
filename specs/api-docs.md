@@ -23,7 +23,7 @@ Product rules are in [PRD.md](../PRD.md). The description states them for API us
 - Current behavior is stated as fact, including the behavior listed under "Open questions" in `PRD.md`:
   - a rating can be changed but not removed while the item stays completed;
   - only the system sets the completion date;
-  - the list ignores unknown query parameters, so `?type=book` returns items of all types.
+  - the list ignores unknown query parameters, so `?typ=book` returns items of all types.
 - Each endpoint shows every error from this table that its user can cause, with an example response:
 
   | Status | Cause                                                                     |

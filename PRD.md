@@ -59,4 +59,4 @@ These have no product decision yet. The current behavior comes from the code.
 
 1. Should users be able to remove a rating while the item stays completed? Now they can only change it.
 2. Should users be able to set or correct the completion date, for example for a book finished last year? Now only the system sets it.
-3. Should the list reject unknown query parameters? Now it ignores them, so `?type=book` returns items of all types.
+3. Should the list reject unknown query parameters? Now it ignores them, so `?typ=book` returns items of all types.

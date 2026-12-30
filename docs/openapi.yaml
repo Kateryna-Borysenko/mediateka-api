@@ -175,7 +175,7 @@ paths:
 
         With `sort=rating`, items without a rating come after all rated items in both directions. Items with the same rating are ordered newest first. The whole list is sorted before it is split into pages.
 
-        Unknown query parameters are ignored. For example, `?type=book` returns items of all types.
+        Unknown query parameters are ignored. For example, `?typ=book` returns items of all types.
       security:
         - session: []
       parameters:
