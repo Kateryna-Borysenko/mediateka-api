@@ -10,7 +10,7 @@ It is a learning project. It runs locally now; deployment to a cloud environment
 
 - **Account:** register, log in, log out, and view the current user.
 - **Media list:** add, view, edit and delete items.
-- **Browsing:** list items page by page, optionally filtered by status or sorted by rating.
+- **Browsing:** list items page by page, optionally filtered by type and status or sorted by rating.
 
 ## Business rules
 
@@ -45,6 +45,8 @@ It is a learning project. It runs locally now; deployment to a cloud environment
 ### List
 
 - Newest items come first by default.
+- Users can filter the list by one type, by one status or by both. With both filters, an item must match both.
+- Sorting, filters and pages can be used together. The totals count only the items that match the filters.
 - Users can sort the list by rating, from the highest (the default) or from the lowest. Items without a rating always come last, and items with the same rating are ordered newest first.
 - A sort direction without sorting is an error.
 - A page has 20 items by default and 100 at most.

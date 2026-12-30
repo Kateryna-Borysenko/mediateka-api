@@ -179,6 +179,11 @@ paths:
       security:
         - session: []
       parameters:
+        - name: type
+          in: query
+          description: Return only items of this type. Only one type is allowed. Together with `status`, an item must match both.
+          schema:
+            $ref: "#/components/schemas/MediaType"
         - name: status
           in: query
           description: Return only items with this status.
@@ -232,6 +237,20 @@ paths:
                     errors:
                       perPage:
                         - "Too big: expected number to be <=100"
+                unknownType:
+                  summary: Unknown item type
+                  value:
+                    message: 'type: Invalid option: expected one of "book"|"movie"|"series"|"game"'
+                    errors:
+                      type:
+                        - 'Invalid option: expected one of "book"|"movie"|"series"|"game"'
+                severalTypes:
+                  summary: Several item types
+                  value:
+                    message: "type: Only one type is allowed"
+                    errors:
+                      type:
+                        - Only one type is allowed
                 unknownSort:
                   summary: Unknown sort field
                   value:

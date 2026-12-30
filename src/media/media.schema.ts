@@ -30,6 +30,11 @@ export const updateMediaSchema = z
 
 export const listMediaQuerySchema = z
   .object({
+    // A repeated parameter arrives as an array, not a string.
+    type: z
+      .string({ error: "Only one type is allowed" })
+      .pipe(mediaTypeSchema)
+      .optional(),
     status: mediaStatusSchema.optional(),
     sort: z.enum(["rating"]).optional(),
     // No default here: it would hide whether the user sent `order`.

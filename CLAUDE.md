@@ -29,7 +29,7 @@ Extend these before you write a new helper or schema.
 
 Schemas:
 
-- `src/media/media.schema.ts`: `mediaTypeSchema`, `mediaStatusSchema`, `ratingSchema`, `createMediaSchema`, `updateMediaSchema`, `listMediaQuerySchema` (status filter and pagination), `mediaIdParamsSchema`. Title rules are in `titleSchema`, which is private: export it when another file needs it.
+- `src/media/media.schema.ts`: `mediaTypeSchema`, `mediaStatusSchema`, `ratingSchema`, `createMediaSchema`, `updateMediaSchema`, `listMediaQuerySchema` (type and status filters, sorting and pagination), `mediaIdParamsSchema`. Title rules are in `titleSchema`, which is private: export it when another file needs it.
 - `src/auth/auth.schema.ts`: `registerSchema`, `loginSchema`. Email rules are in the private `emailSchema`.
 - Take input types from the schemas with `z.infer`, as both files do.
 
